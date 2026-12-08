@@ -57,18 +57,9 @@ The width comparison addresses the following questions:
 
 Validation results should guide architecture selection, with the held-out test set reserved for final evaluation. Interpreting the effect of width requires keeping the weather-input source, data partitions, preprocessing procedure, and training settings consistent across the compared models.
 
-## 4. Contribution to the Integrated System
-
-These contributions support both stages of the forecasting pipeline. Data preparation establishes consistent inputs and targets, the persistence baseline provides a reference for NN1, and the NN2 width comparison examines the relationship between model capacity and rental-demand prediction performance.
-
-
-## NN2 Width Experiments
-
-Compared the original hidden-layer widths (32, 16) with
-a wider model (64, 32) and a smaller model (16, 8).
-Only NN2 widths were changed; other settings were kept unchanged.
-
 ### Validation Results
+
+Only NN2 hidden-layer widths were changed in these experiments. Other settings were kept unchanged.
 
 | Hidden layers | Persistence MAE | Persistence RMSE | Forecast MAE | Forecast RMSE |
 |---|---:|---:|---:|---:|
@@ -76,14 +67,37 @@ Only NN2 widths were changed; other settings were kept unchanged.
 | 64, 32 | 40.854 | 63.431 | 40.682 | 64.425 |
 | 16, 8 | 42.118 | 63.124 | 40.899 | 61.183 |
 
-“Forecast” refers to weather predictions from the residual NN1.
+“Persistence” uses the latest observed weather as the next-hour weather prediction. “Forecast” uses weather predictions from the residual NN1. Both methods use NN2 to predict rental counts. Lower MAE and RMSE indicate better performance.
 
 ### Conclusion
 
-Neither variant improved validation performance over the original
-model in these runs, supporting retention of the original architecture.
-Results are based on one seed and have not been verified across seeds.
+Neither width variant improved validation performance over the original 32–16 model in these runs. These results support keeping the original architecture. Results are based on one seed and have not been checked across different seeds.
 
-The notebooks include saved validation outputs.
-NN2 test evaluation was not run for these variants.
-Run in Colab with hour.csv uploaded to /content/hour.csv.
+The notebooks include saved validation outputs. NN2 test evaluation was not run for these variants. To run the notebooks in Colab, upload hour.csv to /content/hour.csv.
+
+## 4. Contribution to the Integrated System
+
+These contributions support both stages of the forecasting pipeline. Data preparation establishes consistent inputs and targets, the persistence baseline provides a reference for NN1, and the NN2 width comparison examines the relationship between model capacity and rental-demand prediction performance.
+
+## Additional NN2 Architecture Experiment: 32–64–8
+
+This experiment changed NN2's hidden layers from 32–16 to 32–64–8, while keeping the other settings unchanged. Unlike the earlier width experiments, this model has three hidden layers.
+
+Notebook: [P2_nn2_width_32_64_8.ipynb](P2_nn2_width_32_64_8.ipynb)
+
+### Validation Results
+
+Both methods below use the same 32–64–8 NN2 architecture, with different weather inputs.
+
+| Weather input | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| Persistence weather (baseline) | 39.510 | 59.838 | 0.925818 |
+| Residual NN1 weather forecasts | 38.157 | 58.268 | 0.929660 |
+
+### Conclusion
+
+With this architecture, using NN1 weather forecasts reduced validation MAE by about 3.4% and RMSE by about 2.6% compared with persistence weather. This suggests that NN1 forecasts helped rental prediction in this run.
+
+However, this architecture did not outperform the original 32–16 model, whose forecast-based validation MAE was 36.827 and RMSE was 55.622. These results are from a single seed.
+
+The notebook includes saved validation outputs. NN2 test evaluation was not run for this architecture experiment.

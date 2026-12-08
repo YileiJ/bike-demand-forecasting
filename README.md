@@ -251,8 +251,8 @@ Keep `hour.csv` in the repository root. Run the notebook with `final` as the wor
 | `hour.csv` | Hourly bike-sharing dataset |
 | `P1/` | Individual workspace: data preparation, residual NN1, and forecast-based NN2 integration |
 | `P2/` | Individual workspace: data preparation, persistence NN1 baseline, and NN2 width comparisons |
-| `P3/` | Individual workspace containing NN1 architecture and NN2 forecasting experiments |
-| `P4/` | Individual workspace containing the integrated notebook and Part 3 demand/alert analysis |
+| `P3/` | Individual workspace: regular mlp NN1 and persistence baseline NN2 |
+| `P4/` | Individual workspace: containing the integrated notebook and Part 3 demand/alert analysis |
 
 Use the final notebook and the results in this README as the reference for the final submission; individual workspaces may contain earlier experiments and outputs.
 

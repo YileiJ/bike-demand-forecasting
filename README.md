@@ -255,3 +255,32 @@ Keep `hour.csv` in the repository root. Run the notebook with `final` as the wor
 | `P4/` | Individual workspace containing the integrated notebook and Part 3 demand/alert analysis |
 
 Use the final notebook and the results in this README as the reference for the final submission; individual workspaces may contain earlier experiments and outputs.
+
+## References and Related Work
+
+1. **Udacity — Your First Neural Network**  
+   https://github.com/udacity/deep-learning/tree/master/first-neural-network
+
+   This educational project demonstrates a NumPy-based neural network
+   for bike-rental prediction, including feature preprocessing and
+   evaluation. It informed our approach to rental-demand forecasting.
+   Our final implementation uses PyTorch and connects next-hour weather
+   forecasting with rental-demand prediction.
+
+2. **UCI Machine Learning Repository — Bike Sharing Dataset**  
+   https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset
+
+   This is the original source of the hourly bike-sharing records used
+   in our project. The dataset contains rental counts and weather and
+   calendar information from Capital Bikeshare during 2011–2012.
+   We constructed next-hour forecasting inputs and targets from these
+   records without manual annotation.
+
+3. **He et al. — Deep Residual Learning for Image Recognition**  
+   https://arxiv.org/abs/1512.03385
+
+   This paper provides background on residual learning. Our weather
+   model uses a related idea: learning a correction to the latest
+   weather observation instead of predicting the next-hour values
+   directly. Our model is a small residual MLP, not the ResNet
+   architecture proposed in the paper.
